@@ -1,0 +1,104 @@
+.end-screen {
+  height: 100dvh;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, var(--color-bg-medium) 0%, var(--color-bg-dark) 70%);
+  position: relative;
+  overflow: hidden;
+  padding: env(safe-area-inset-top, var(--space-md)) var(--space-md) env(safe-area-inset-bottom, var(--space-md));
+}
+
+.end-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.sparkle {
+  position: absolute;
+  width: clamp(3px, 1vw, 6px);
+  height: clamp(3px, 1vw, 6px);
+  background: var(--color-gold);
+  border-radius: 50%;
+  animation: sparkle 1.5s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+    box-shadow: 0 0 10px var(--color-gold), 0 0 20px var(--color-gold-dark);
+  }
+}
+
+.end-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: var(--space-xl);
+}
+
+.end-title {
+  font-family: 'Georgia', serif;
+  font-size: var(--text-3xl);
+  color: var(--color-gold);
+  text-shadow:
+    0 0 10px var(--color-gold),
+    0 0 20px var(--color-gold),
+    0 0 40px var(--color-gold-dark);
+  margin-bottom: var(--space-md);
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px var(--color-gold), 0 0 20px var(--color-gold); }
+  to { text-shadow: 0 0 20px var(--color-gold), 0 0 40px var(--color-gold-dark), 0 0 60px var(--color-gold-dark); }
+}
+
+.end-player {
+  font-size: var(--text-xl);
+  color: var(--color-text);
+  margin-bottom: var(--space-lg);
+}
+
+.end-prize-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+}
+
+.end-prize-label {
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}
+
+.end-prize-amount {
+  font-size: var(--text-4xl);
+  font-weight: bold;
+  color: var(--color-gold);
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.play-again-button {
+  padding: var(--space-md) var(--space-xl);
+  font-size: var(--text-xl);
+  font-weight: bold;
+  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--color-bg-medium);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.play-again-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 25px rgba(255, 215, 0, 0.5);
+}

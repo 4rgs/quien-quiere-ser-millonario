@@ -1,0 +1,71 @@
+.prize-ladder-compact {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: var(--space-xs) 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.prize-ladder-compact::-webkit-scrollbar {
+  display: none;
+}
+
+.prize-track {
+  display: flex;
+  gap: var(--space-xs);
+  min-width: min-content;
+}
+
+.prize-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  min-width: clamp(2.5rem, 8vw, 3.5rem);
+  gap: 2px;
+}
+
+.prize-step.current {
+  background: linear-gradient(135deg, var(--color-gold), var(--color-gold-dark));
+  color: var(--color-bg-medium);
+  font-weight: bold;
+  transform: scale(1.15);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+  z-index: 1;
+}
+
+.prize-step.passed {
+  background: rgba(255, 215, 0, 0.2);
+  color: var(--color-gold);
+  border-color: rgba(255, 215, 0, 0.4);
+}
+
+.prize-step.safe {
+  border-color: rgba(255, 215, 0, 0.5);
+}
+
+.step-number {
+  font-size: clamp(0.55rem, 1.5vw, 0.7rem);
+  opacity: 0.7;
+}
+
+.prize-step.current .step-number {
+  opacity: 1;
+  font-weight: bold;
+}
+
+.step-prize {
+  font-size: clamp(0.6rem, 1.8vw, 0.85rem);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.step-star {
+  font-size: 0.5rem;
+  color: var(--color-gold);
+}

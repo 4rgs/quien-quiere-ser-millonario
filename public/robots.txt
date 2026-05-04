@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maketeando.com/sitemap.xml
+
+Disallow: /node_modules/
+Disallow: /src/
+Disallow: /dist/

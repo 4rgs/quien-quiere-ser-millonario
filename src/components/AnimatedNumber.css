@@ -1,0 +1,21 @@
+.animated-number {
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.animated-number.animating {
+  animation: numberPop 0.5s ease;
+}
+
+@keyframes numberPop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+    color: #ff8c00;
+  }
+  100% {
+    transform: scale(1);
+  }
+}

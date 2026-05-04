@@ -1,0 +1,34 @@
+.screen-transition {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.screen-transition.enter {
+  animation: screenEnter 0.4s ease-out forwards;
+}
+
+.screen-transition.exit {
+  animation: screenExit 0.3s ease-in forwards;
+}
+
+@keyframes screenEnter {
+  from {
+    opacity: 0;
+    transform: translateX(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes screenExit {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-20px) scale(0.98);
+  }
+}
